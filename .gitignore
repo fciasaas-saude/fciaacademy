@@ -20,6 +20,11 @@ dist-ssr
 !.env.example
 *.local
 
+# Migration dumps & temporary backups
+scripts/migration/
+*dump*.json
+migration/
+
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
