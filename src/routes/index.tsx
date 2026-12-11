@@ -199,7 +199,7 @@ function Index() {
   return (
     <div className="flex flex-col bg-background text-foreground selection:bg-primary/30">
       {/* 1. Hero em duas colunas */}
-      <section className="relative min-h-screen flex items-center justify-center pt-24 pb-20 px-6 overflow-hidden">
+      <section className="relative flex items-center justify-center pt-16 pb-12 sm:pt-24 sm:pb-20 lg:min-h-[88vh] px-4 sm:px-6 overflow-hidden">
         <div className="container mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10">
           <div className="flex flex-col animate-in fade-in slide-in-from-left-8 duration-700">
              <div className="mb-6 flex items-center gap-2 text-xs font-bold tracking-widest text-primary uppercase">
@@ -269,31 +269,31 @@ function Index() {
       </section>
 
       {/* 8. Seção: IA para a vida real */}
-      <section className="py-24 px-6 border-y border-white/5 bg-card/20">
+      <section className="py-10 sm:py-20 px-4 sm:px-6 border-y border-white/5 bg-card/20">
          <div className="container mx-auto">
-            <div className="mb-12">
+            <div className="mb-8 sm:mb-12">
                <span className="text-xs font-bold tracking-widest text-primary uppercase bg-primary/10 px-3 py-1 rounded-full">PARA QUEM É</span>
                <h2 className="text-3xl md:text-5xl font-black mt-4">IA para a <span className="text-primary">vida real.</span></h2>
             </div>
             
-            {/* 9. Quatro cards horizontais */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* 9. Quatro cards em Bento Grid 2x2 no mobile */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
                {audience.map((item, idx) => (
                   <motion.div
                      key={item.title}
-                     initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+                     initial={prefersReduced ? false : { opacity: 0, y: 14 }}
                      whileInView={{ opacity: 1, y: 0 }}
-                     viewport={{ once: true, amount: 0.2 }}
+                     viewport={{ once: true, amount: 0.05 }}
                      transition={{
-                        duration: 0.45,
-                        delay: prefersReduced ? 0 : idx * 0.08,
+                        duration: 0.38,
+                        delay: prefersReduced ? 0 : idx * 0.06,
                         ease: [0.22, 1, 0.36, 1],
                      }}
-                     className="glass-card-3d p-8 rounded-3xl group"
+                     className="glass-card-3d p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl group"
                   >
-                     <item.icon className="h-8 w-8 text-primary mb-6 group-hover:scale-110 transition-transform" />
-                     <h3 className="text-xl font-bold mb-3">{item.title}</h3>
-                     <p className="text-sm text-muted-foreground leading-relaxed">{item.text}</p>
+                     <item.icon className="h-8 w-8 sm:h-10 sm:w-10 text-primary mb-3 sm:mb-5 group-hover:scale-110 transition-transform" />
+                     <h3 className="text-sm sm:text-base font-bold mb-1.5 sm:mb-2 leading-snug">{item.title}</h3>
+                     <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">{item.text}</p>
                   </motion.div>
                ))}
             </div>
@@ -301,45 +301,45 @@ function Index() {
       </section>
 
       {/* 10. Seção: Seu primeiro passo em IA */}
-      <section className="py-24 px-6">
+      <section className="py-10 sm:py-20 px-4 sm:px-6">
          <div className="container mx-auto">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
                <div>
                   <span className="text-xs font-bold tracking-widest text-primary uppercase">COMECE POR AQUI</span>
-                  <h2 className="text-3xl md:text-5xl font-black mt-4 italic">Seu primeiro passo em IA.</h2>
+                  <h2 className="text-3xl md:text-5xl font-black mt-3 sm:mt-4 italic">Seu primeiro passo em IA.</h2>
                </div>
                <Link to="/cursos" className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors flex items-center gap-2">
                   Ver catálogo completo <ArrowUpRight className="h-4 w-4" />
                </Link>
             </div>
 
-            {/* 11. Card principal da Masterclass em layout horizontal */}
+            {/* 11. Card principal da Masterclass em layout horizontal (destaque w-full) */}
             {masterclass && (
-               <GlassCard3D wrapperClassName="mb-8" className="group rounded-[2.5rem] p-2">
+               <GlassCard3D wrapperClassName="w-full mb-6 sm:mb-8" className="group rounded-[2rem] sm:rounded-[2.5rem] p-2">
                   <div className="grid lg:grid-cols-2 gap-4">
-                     <div className="relative aspect-[16/9] lg:aspect-auto overflow-hidden rounded-[2rem]">
+                     <div className="relative aspect-[16/9] lg:aspect-auto overflow-hidden rounded-[1.5rem] sm:rounded-[2rem]">
                         <SecureImage 
                           src={masterclass.cover_url || ""} 
                           alt={masterclass.title} 
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.01]" 
                         />
-                        <div className="absolute inset-0 bg-gradient-to-r from-[#070C1B]/75 to-transparent flex items-center p-8">
+                        <div className="absolute inset-0 bg-gradient-to-r from-[#070C1B]/75 to-transparent flex items-center p-6 sm:p-8">
                            <div className="max-w-[200px]">
                               <p className="text-xs font-bold tracking-[0.2em] text-white/60 mb-2 uppercase">MASTERCLASS ESTREIA</p>
-                              <p className="text-3xl font-black text-white italic">Método IA Criativa</p>
+                              <p className="text-2xl sm:text-3xl font-black text-white italic">Método IA Criativa</p>
                            </div>
                         </div>
                      </div>
-                     <div className="p-8 lg:p-12 flex flex-col justify-center">
-                        <div className="flex items-center gap-4 mb-6">
+                     <div className="p-5 sm:p-8 lg:p-12 flex flex-col justify-center">
+                        <div className="flex items-center gap-4 mb-4 sm:mb-6">
                            <span className="text-[10px] font-bold tracking-widest uppercase text-white/40">CURSO PRINCIPAL • 13 AULAS</span>
                         </div>
-                        <h3 className="text-3xl font-bold mb-4">{masterclass.title}</h3>
-                        <p className="text-muted-foreground mb-8 text-sm leading-relaxed max-w-md">
+                        <h3 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">{masterclass.title}</h3>
+                        <p className="text-muted-foreground mb-6 sm:mb-8 text-sm leading-relaxed max-w-md">
                            {masterclass.description || "Masterclass FCIA de criação com IA em nível profissional: imagem, vídeo, música e roteiro num só método aplicado."}
                         </p>
                         
-                        <div className="flex flex-wrap gap-4 mb-8">
+                        <div className="flex flex-wrap gap-3 sm:gap-4 mb-6 sm:mb-8">
                            <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-white/60 bg-white/5 px-3 py-1.5 rounded-full">
                               <BookOpen className="h-3 w-3" /> {masterclass.modules_count} módulos
                            </div>
@@ -348,7 +348,7 @@ function Index() {
                            </div>
                         </div>
 
-                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6 pt-6 border-t border-white/5">
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6 pt-5 sm:pt-6 border-t border-white/5">
                            <div className="whitespace-nowrap tabular-nums">
                               <p className="text-[10px] font-bold tracking-widest text-white/40 uppercase mb-1">ACESSO VITALÍCIO</p>
                               <p className="text-2xl font-black text-primary whitespace-nowrap tabular-nums">R$ {masterclass.price?.toFixed(2)}</p>
@@ -366,12 +366,13 @@ function Index() {
                </GlassCard3D>
             )}
 
-            <div className="grid lg:grid-cols-2 gap-8">
+            {/* Carrossel horizontal fluido no mobile / grid 2 colunas no desktop */}
+            <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 sm:gap-6 lg:gap-8 sm:overflow-visible">
                {/* 12. Card complementar “Venda com IA” */}
                {vendaComIA && (
                   <GlassCard3D
-                     wrapperClassName="h-full"
-                     className="group rounded-[2.5rem] h-full"
+                     wrapperClassName="w-[82vw] max-w-[320px] shrink-0 snap-start sm:w-auto sm:max-w-none h-full"
+                     className="group rounded-[2rem] sm:rounded-[2.5rem] h-full"
                      contentClassName="flex flex-col"
                   >
                      <div className="aspect-[16/9] overflow-hidden relative">
@@ -380,19 +381,19 @@ function Index() {
                            alt={vendaComIA.title} 
                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.01]"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#070C1B]/85 flex flex-col justify-end p-8">
-                           <h3 className="text-2xl font-bold">{vendaComIA.title}</h3>
+                        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#070C1B]/85 flex flex-col justify-end p-5 sm:p-8">
+                           <h3 className="text-xl sm:text-2xl font-bold">{vendaComIA.title}</h3>
                         </div>
                      </div>
-                     <div className="p-8 flex flex-col flex-1">
-                        <p className="text-sm text-muted-foreground mb-8 leading-relaxed">
+                     <div className="p-5 sm:p-8 flex flex-col flex-1">
+                        <p className="text-xs sm:text-sm text-muted-foreground mb-6 sm:mb-8 leading-relaxed">
                            IA aplicada a vendas, prospecção, objeções, follow-up e fechamento com prompts prontos.
                         </p>
-                        <div className="mt-auto flex items-center justify-between gap-4 pt-6 border-t border-white/5">
+                        <div className="mt-auto flex items-center justify-between gap-4 pt-5 sm:pt-6 border-t border-white/5">
                            <div>
-                              <p className="text-xl font-bold whitespace-nowrap tabular-nums">R$ {vendaComIA.price?.toFixed(2)}</p>
+                              <p className="text-lg sm:text-xl font-bold whitespace-nowrap tabular-nums">R$ {vendaComIA.price?.toFixed(2)}</p>
                            </div>
-                           <SecondaryCTA to="/curso/$slug/oferta" params={{ slug: vendaComIA.slug }} className="h-10 px-5 shrink-0">
+                           <SecondaryCTA to="/curso/$slug/oferta" params={{ slug: vendaComIA.slug }} className="h-10 px-4 sm:px-5 shrink-0">
                               Ver detalhes
                            </SecondaryCTA>
                         </div>
@@ -403,9 +404,9 @@ function Index() {
                {/* 13. Card do ebook “IA Sem Complicação” */}
                {ebook && (
                   <GlassCard3D
-                     wrapperClassName="h-full"
-                     className="group rounded-[2.5rem] p-6 sm:p-8 h-full"
-                     contentClassName="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-8"
+                     wrapperClassName="w-[82vw] max-w-[320px] shrink-0 snap-start sm:w-auto sm:max-w-none h-full"
+                     className="group rounded-[2rem] sm:rounded-[2.5rem] p-5 sm:p-8 h-full"
+                     contentClassName="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8"
                   >
                      <div className="h-32 w-20 sm:h-40 sm:w-28 shrink-0 relative shadow-2xl transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-3">
                         <SecureImage 
@@ -420,8 +421,8 @@ function Index() {
                               <Sparkles className="h-3 w-3 shrink-0" /> EBOOK OFICIAL
                            </span>
                         </div>
-                        <h3 className="text-xl font-bold mb-2">{ebook.title}</h3>
-                        <p className="text-xs text-muted-foreground mb-6 line-clamp-2">
+                        <h3 className="text-lg sm:text-xl font-bold mb-2">{ebook.title}</h3>
+                        <p className="text-xs text-muted-foreground mb-5 sm:mb-6 line-clamp-2">
                            Guia prático + bônus de 50 tarefas prontas para vender usando IA.
                         </p>
                         <div className="flex items-center justify-between gap-4">
@@ -435,50 +436,11 @@ function Index() {
          </div>
       </section>
 
-      {/* 14. Seção: Aprenda no seu ritmo */}
-      <section className="py-24 px-6 bg-surface/30">
-         <div className="container mx-auto">
-            <div className="mb-16 text-center lg:text-left">
-               <span className="text-[10px] font-bold tracking-widest text-primary uppercase">COMO FUNCIONA</span>
-               <h2 className="text-3xl md:text-5xl font-black mt-4 italic">Aprenda no <span className="text-primary">seu ritmo.</span></h2>
-            </div>
-            
-            {/* 15. Quatro etapas de aprendizagem */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-               {steps.map((step, idx) => (
-                  <motion.div
-                     key={step.n}
-                     initial={prefersReduced ? false : { opacity: 0, y: 18 }}
-                     whileInView={{ opacity: 1, y: 0 }}
-                     viewport={{ once: true, amount: 0.2 }}
-                     transition={{
-                        duration: 0.45,
-                        delay: prefersReduced ? 0 : idx * 0.08,
-                        ease: [0.22, 1, 0.36, 1],
-                     }}
-                     className="glass-card-3d rounded-3xl p-6 flex flex-col"
-                  >
-                     <div className="h-12 w-12 rounded-full bg-primary flex items-center justify-center text-xl font-black text-primary-foreground mb-6 shadow-lg shadow-primary/20">
-                        {step.n}
-                     </div>
-                     <h3 className="text-lg font-bold mb-2">{step.title}</h3>
-                     <p className="text-sm text-muted-foreground">{step.desc}</p>
-                     {step.n === "4" && (
-                        <span className="text-[10px] font-bold tracking-widest text-emerald-500 mt-2 uppercase flex items-center gap-1">
-                           <BadgeCheck className="h-3 w-3" /> +70% APROVAÇÃO
-                        </span>
-                     )}
-                  </motion.div>
-               ))}
-            </div>
-         </div>
-      </section>
-
-      {/* 16. Seção de apresentação do professor com foto de Fernando à esquerda */}
-      <section className="py-24 px-6">
+      {/* 14. Autoridade: Prof. Fernando Cabral (antecipada logo após a vitrine) */}
+      <section className="py-10 sm:py-20 px-4 sm:px-6 border-t border-white/5">
          <div className="container mx-auto max-w-6xl">
-            <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-12 items-center">
-               <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl">
+            <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-12 items-center">
+               <div className="relative aspect-[4/5] rounded-[2rem] sm:rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl">
                   <SecureImage 
                      src={PROFESSOR_IMAGE_URL} 
                      alt="Prof. Fernando Cabral" 
@@ -488,17 +450,16 @@ function Index() {
                </div>
                <div>
                   <span className="text-[10px] font-bold tracking-widest text-primary uppercase">SOBRE O PROFESSOR</span>
-                  {/* 17. Frase: Tecnologia só faz sentido... */}
-                  <h2 className="text-3xl md:text-5xl font-black mt-6 mb-8 italic">
+                  <h2 className="text-3xl md:text-5xl font-black mt-4 sm:mt-6 mb-6 sm:mb-8 italic">
                      “Tecnologia só faz sentido quando <span className="text-primary">melhora a vida real.</span>”
                   </h2>
                   
-                  <div className="space-y-6">
+                  <div className="space-y-4 sm:space-y-6">
                      <div>
                         <p className="font-bold text-lg">Prof. Fernando Cabral</p>
                         <p className="text-xs font-bold text-white/40 uppercase tracking-widest">FUNDADOR • FCIA ACADEMY</p>
                      </div>
-                     <p className="text-muted-foreground leading-relaxed">
+                     <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
                         Professor, estrategista e fundador da FCIA, Fernando Cabral une inteligência artificial, criatividade e estratégia para ajudar pessoas e pequenos negócios a entenderem a tecnologia e aplicarem ferramentas atuais com clareza.
                      </p>
                   </div>
@@ -507,16 +468,49 @@ function Index() {
          </div>
       </section>
 
-      {/* 18. Seção de dúvidas frequentes */}
-      <section className="py-24 px-6 border-t border-white/5">
-         <div className="container mx-auto max-w-7xl">
-            <div className="mb-12">
-               <span className="text-[10px] font-bold tracking-widest text-primary uppercase">DÚVIDAS FREQUENTES</span>
-               <h2 className="text-3xl md:text-5xl font-black mt-4 italic">Antes de começar.</h2>
+      {/* 15. Seção: Aprenda no seu ritmo (Bento Grid 2x2 no mobile) */}
+      <section className="py-10 sm:py-20 px-4 sm:px-6 bg-surface/30 border-t border-white/5">
+         <div className="container mx-auto">
+            <div className="mb-8 sm:mb-14 text-center lg:text-left">
+               <span className="text-[10px] font-bold tracking-widest text-primary uppercase">COMO FUNCIONA</span>
+               <h2 className="text-3xl md:text-5xl font-black mt-3 sm:mt-4 italic">Aprenda no <span className="text-primary">seu ritmo.</span></h2>
             </div>
-            <FAQ />
+            
+            {/* 16. Quatro etapas de aprendizagem em grid 2x2 no mobile */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+               {steps.map((step, idx) => (
+                  <motion.div
+                     key={step.n}
+                     initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+                     whileInView={{ opacity: 1, y: 0 }}
+                     viewport={{ once: true, amount: 0.05 }}
+                     transition={{
+                        duration: 0.38,
+                        delay: prefersReduced ? 0 : idx * 0.06,
+                        ease: [0.22, 1, 0.36, 1],
+                     }}
+                     className="glass-card-3d rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 flex flex-col"
+                  >
+                     <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-full bg-primary flex items-center justify-center text-sm sm:text-base font-black text-primary-foreground mb-3 sm:mb-5 shadow-lg shadow-primary/20">
+                        {step.n}
+                     </div>
+                     <h3 className="text-sm sm:text-base font-bold mb-1.5 sm:mb-2 leading-snug">{step.title}</h3>
+                     <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
+                     {step.n === "4" && (
+                        <span className="text-[10px] font-bold tracking-widest text-emerald-500 mt-2 uppercase flex items-center gap-1">
+                           <BadgeCheck className="h-3 w-3 shrink-0" /> +70% APROVAÇÃO
+                        </span>
+                     )}
+                  </motion.div>
+               ))}
+            </div>
          </div>
       </section>
+
+      {/* 17. Seção de dúvidas frequentes (eyebrow curto + único h2 limpo) */}
+      <div className="border-t border-white/5">
+         <FAQ eyebrow="Dúvidas frequentes" title="Antes de começar." />
+      </div>
 
       {/* 19. Rodapé organizado (SiteFooter é importado e usado em __root.tsx) */}
     </div>
