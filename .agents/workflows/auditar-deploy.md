@@ -1,27 +1,25 @@
 ---
-description: Auditoria completa pós-deploy (Build, RLS, Asaas Hub, Mobile e Keep-Alive)
+description: Checklist determinístico de auditoria pós-alteração e pós-deploy FCIA
 ---
 
 # Workflow: Auditar Deploy FCIA
 
-Execute esta checklist sempre que concluir um deploy em produção na Vercel ou alteração de banco no Supabase externo:
+Execute esta checklist determinística antes e depois de publicar qualquer atualização na Vercel:
 
 1. **Typecheck e Build Local**
-   - Rode `npx tsc --noEmit` e `npm run build` sem erros.
-   - Confirme no `git status` que nenhum `.env`, `*dump*.json` ou backup temporário está rastreado ou em stage.
+   - Execute `npx tsc --noEmit` (zero erros de tipo).
+   - Execute `npm run build` (zero erros de bundle Vite / Nitro).
 
-2. **Saúde da Produção & Rotas**
-   - Verifique `HTTP 200` na URL principal (`https://fciaacademy.vercel.app`), `/cursos`, `/sitemap.xml` e ausência de erros 5xx.
-   - Em mobile (`360px–390px`), valide navbar CTA com `whitespace-nowrap`, alinhamento de preços (`tabular-nums`), safe-area inferior (`pb-24` / `env(safe-area-inset-bottom)`) e botões flutuantes em `bottom-20`.
+2. **Auditoria `.env` vs Vercel (`Production`)**
+   - Compare as chaves do `.env` / `.env.example` local com `vercel env ls --environment production`.
+   - Garanta que `VITE_*` / `PUBLIC_SITE_URL` usam `--no-sensitive` e chaves privadas (`SUPABASE_SERVICE_ROLE_KEY`, `ASAAS_API_KEY`, `ASAAS_WEBHOOK_TOKEN`) usam `--sensitive`.
+   - Confirme via `git status -s` e `git ls-files` que nenhum `.env`, `.env.local`, `*dump*.json` ou backup está rastreado.
 
-3. **Segurança Supabase & RLS**
-   - Confirme que todas as tabelas do schema `public` em `byuyroyyzuwiqgoqzucu` possuem `ENABLE` e `FORCE ROW LEVEL SECURITY` ativos.
-   - Confirme que buckets privados (`avatars`, `certificates`, `course-assets`, `course-videos`) não possuem policies de leitura anônima ampla.
+3. **Commit e Push na `main`**
+   - Faça `git add` apenas dos arquivos intencionais, `git commit` e `git push origin main`.
+   - Publique ou confira o deploy em produção (`vercel --prod` quando necessário).
 
-4. **Hub Asaas (`fcia-webhook-hub`)**
-   - Consulte `GET https://fcia-webhook-hub.vercel.app/api/health` e confirme `"key":"academy","configured":true`.
-   - Valide `POST https://fciaacademy.vercel.app/api/public/webhooks/asaas` (`401` sem token, `200` idempotente com token pareado).
-
-5. **Monitoramento & Vault**
-   - Confirme entrada ativa em `fcia-keep-alive` (`SUPABASE_ACADEMY_TARGET` + RPCs `keep_alive()` e `zord_telemetry()`).
-   - Atualize `_Obsidian-Vault/Projetos/` preservando frontmatter e wikilinks.
+4. **Validação HTTP e Integrações em Produção**
+   - Confirme `HTTP 200` na URL principal (`https://<projeto>.vercel.app`) e rotas públicas.
+   - Confirme `GET https://fcia-webhook-hub.vercel.app/api/health` com `"configured": true` na rota do SaaS.
+   - Valide endpoint webhook (`401` sem `asaas-access-token`, `200` com token pareado) e RLS ativo (`ENABLE` + `FORCE ROW LEVEL SECURITY`) em 100% das tabelas `public`.
