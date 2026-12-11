@@ -19,6 +19,7 @@ import { coursesQuery, tracksQuery, type CourseRow, type TrackRow } from "@/lib/
 import { getIcon } from "@/lib/icon-map";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
+import { GlassCard3D } from "@/components/ui/GlassCard3D";
 import { badgeClass, formatBRL, getCourseSalesMeta } from "@/lib/course-sales-meta";
 const EBOOK_MOCKUP_URL = "/assets/ebook-ia-sem-complicacao/ebook-mockup.jpeg";
 
@@ -400,8 +401,9 @@ function FeaturedCourseCard({ course, track }: { course: CourseRow; track: Track
     <Link
       to="/curso/$slug/oferta"
       params={{ slug: course.slug }}
-      className="group relative block overflow-hidden rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/5 via-background to-background shadow-[0_30px_70px_-40px_rgba(59,130,246,0.4)] transition-all hover:-translate-y-1 hover:shadow-[0_40px_90px_-40px_rgba(59,130,246,0.6)]"
+      className="group block"
     >
+      <GlassCard3D className="rounded-3xl">
       <div className="grid gap-0 lg:grid-cols-[1.15fr_1fr]">
         {/* Capa */}
         <div className="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[420px]">
@@ -410,7 +412,7 @@ function FeaturedCourseCard({ course, track }: { course: CourseRow; track: Track
               src={course.cover_url}
               alt={course.title}
               loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.01]"
             />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary/20 to-primary/5">
@@ -496,6 +498,7 @@ function FeaturedCourseCard({ course, track }: { course: CourseRow; track: Track
           </div>
         </div>
       </div>
+      </GlassCard3D>
     </Link>
   );
 }
@@ -517,8 +520,9 @@ function ProductCourseCard({ course, track }: { course: CourseRow; track: TrackR
     <Link
       to="/curso/$slug/oferta"
       params={{ slug: course.slug }}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_60px_-30px_rgba(59,130,246,0.5)]"
+      className="group block h-full"
     >
+      <GlassCard3D wrapperClassName="h-full" className="h-full rounded-2xl" contentClassName="flex flex-col">
       {/* Capa */}
       <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-primary/15 to-background">
         {course.cover_url ? (
@@ -526,7 +530,7 @@ function ProductCourseCard({ course, track }: { course: CourseRow; track: TrackR
             src={course.cover_url}
             alt={course.title}
             loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.01]"
           />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center">
@@ -619,6 +623,7 @@ function ProductCourseCard({ course, track }: { course: CourseRow; track: TrackR
           </span>
         </div>
       </div>
+      </GlassCard3D>
     </Link>
   );
 }
@@ -631,14 +636,15 @@ function EbookProductCard() {
   return (
     <Link
       to="/ebook-ia-sem-complicacao"
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_60px_-30px_rgba(59,130,246,0.5)]"
+      className="group block h-full"
     >
+      <GlassCard3D wrapperClassName="h-full" className="h-full rounded-2xl" contentClassName="flex flex-col">
       <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-primary/15 to-background">
         <img
           src={EBOOK_MOCKUP_URL}
           alt="Ebook IA Sem Complicação"
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.01]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
@@ -692,6 +698,7 @@ function EbookProductCard() {
           </span>
         </div>
       </div>
+      </GlassCard3D>
     </Link>
   );
 }

@@ -14,8 +14,10 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { motion, useReducedMotion } from "framer-motion";
 import { useState, type ImgHTMLAttributes, type ReactNode } from "react";
 import { FAQ } from "@/components/site/FAQ";
+import { GlassCard3D } from "@/components/ui/GlassCard3D";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { getPublicSiteUrl } from "@/lib/site-url";
@@ -187,6 +189,7 @@ function formatWorkload(course: FeaturedCourse) {
 }
 
 function Index() {
+  const prefersReduced = useReducedMotion();
   const { data: courses, isLoading } = useQuery(featuredCoursesQuery);
 
   const masterclass = courses?.find(c => c.slug === "metodo-ia-criativa");
@@ -235,27 +238,32 @@ function Index() {
 
           {/* 6. Card visual da Masterclass à direita com foto de Fernando */}
           <div className="relative animate-in fade-in slide-in-from-right-8 duration-700 delay-200">
-             <div className="relative z-10 overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl bg-surface/50 group">
-                <SecureImage 
-                  src={HERO_IMAGE_URL} 
-                  alt="A masterclass que eleva seu nível criativo" 
-                  className="w-full aspect-[4/3] object-contain bg-black transition-transform duration-700 group-hover:scale-105"
+             {/* Halo radial ambiente discreto Navy + Gold */}
+             <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-6 -z-10 rounded-[2.5rem] opacity-15 blur-2xl"
+                style={{
+                  background:
+                    "radial-gradient(circle at 50% 45%, #D4AF37 0%, #0B132B 55%, transparent 80%)",
+                }}
+             />
+             <GlassCard3D className="group rounded-[2rem]">
+                <SecureImage
+                  src={HERO_IMAGE_URL}
+                  alt="A masterclass que eleva seu nível criativo"
+                  className="w-full aspect-[4/3] object-contain bg-[#070C1B] transition-transform duration-700 group-hover:scale-[1.01]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                <div className="absolute bottom-8 left-8 right-8">
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070C1B]/90 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute bottom-8 left-8 right-8">
                    <h3 className="text-2xl font-bold mb-2">A masterclass que eleva seu nível criativo.</h3>
                    <p className="text-sm text-white/70">FCIA Academy — Domine a Inteligência Artificial Criativa.</p>
                 </div>
-             </div>
-             
-             {/* Abstract light effects */}
-             <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-primary/20 blur-[100px]" />
-             <div className="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-accent/20 blur-[100px]" />
+             </GlassCard3D>
           </div>
         </div>
 
-        {/* 7. Fundo escuro com grid sutil e iluminação azul/roxa */}
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.05)_0%,transparent_70%)]" />
+        {/* 7. Fundo escuro com grid sutil e iluminação Navy/Gold */}
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_50%,rgba(212,175,55,0.05)_0%,transparent_70%)]" />
         <div className="absolute inset-0 -z-20 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:32px_32px]" />
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       </section>
@@ -270,12 +278,23 @@ function Index() {
             
             {/* 9. Quatro cards horizontais */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-               {audience.map((item) => (
-                  <div key={item.title} className="p-8 rounded-3xl border border-white/5 bg-white/5 hover:bg-white/10 transition-colors group">
+               {audience.map((item, idx) => (
+                  <motion.div
+                     key={item.title}
+                     initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+                     whileInView={{ opacity: 1, y: 0 }}
+                     viewport={{ once: true, amount: 0.2 }}
+                     transition={{
+                        duration: 0.45,
+                        delay: prefersReduced ? 0 : idx * 0.08,
+                        ease: [0.22, 1, 0.36, 1],
+                     }}
+                     className="glass-card-3d p-8 rounded-3xl group"
+                  >
                      <item.icon className="h-8 w-8 text-primary mb-6 group-hover:scale-110 transition-transform" />
                      <h3 className="text-xl font-bold mb-3">{item.title}</h3>
                      <p className="text-sm text-muted-foreground leading-relaxed">{item.text}</p>
-                  </div>
+                  </motion.div>
                ))}
             </div>
          </div>
@@ -296,15 +315,15 @@ function Index() {
 
             {/* 11. Card principal da Masterclass em layout horizontal */}
             {masterclass && (
-               <div className="group relative mb-8 rounded-[2.5rem] border border-white/10 bg-white/5 overflow-hidden p-2">
+               <GlassCard3D wrapperClassName="mb-8" className="group rounded-[2.5rem] p-2">
                   <div className="grid lg:grid-cols-2 gap-4">
                      <div className="relative aspect-[16/9] lg:aspect-auto overflow-hidden rounded-[2rem]">
                         <SecureImage 
                           src={masterclass.cover_url || ""} 
                           alt={masterclass.title} 
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.01]" 
                         />
-                        <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent flex items-center p-8">
+                        <div className="absolute inset-0 bg-gradient-to-r from-[#070C1B]/75 to-transparent flex items-center p-8">
                            <div className="max-w-[200px]">
                               <p className="text-xs font-bold tracking-[0.2em] text-white/60 mb-2 uppercase">MASTERCLASS ESTREIA</p>
                               <p className="text-3xl font-black text-white italic">Método IA Criativa</p>
@@ -340,20 +359,24 @@ function Index() {
                         </div>
                      </div>
                   </div>
-               </div>
+               </GlassCard3D>
             )}
 
             <div className="grid lg:grid-cols-2 gap-8">
                {/* 12. Card complementar “Venda com IA” */}
                {vendaComIA && (
-                  <div className="group rounded-[2.5rem] border border-white/10 bg-white/5 overflow-hidden flex flex-col">
+                  <GlassCard3D
+                     wrapperClassName="h-full"
+                     className="group rounded-[2.5rem] h-full"
+                     contentClassName="flex flex-col"
+                  >
                      <div className="aspect-[16/9] overflow-hidden relative">
                         <SecureImage 
                            src={vendaComIA.cover_url || ""} 
                            alt={vendaComIA.title} 
-                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.01]"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/80 flex flex-col justify-end p-8">
+                        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#070C1B]/85 flex flex-col justify-end p-8">
                            <h3 className="text-2xl font-bold">{vendaComIA.title}</h3>
                         </div>
                      </div>
@@ -370,17 +393,21 @@ function Index() {
                            </SecondaryCTA>
                         </div>
                      </div>
-                  </div>
+                  </GlassCard3D>
                )}
 
                {/* 13. Card do ebook “IA Sem Complicação” */}
                {ebook && (
-                  <div className="group rounded-[2.5rem] border border-white/10 bg-white/5 overflow-hidden p-8 flex items-center gap-8">
+                  <GlassCard3D
+                     wrapperClassName="h-full"
+                     className="group rounded-[2.5rem] p-8 h-full"
+                     contentClassName="flex items-center gap-8"
+                  >
                      <div className="h-40 w-28 shrink-0 relative shadow-2xl transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-3">
                         <SecureImage 
                           src={EBOOK_MOCKUP_URL} 
                           alt="IA Sem Complicação" 
-                          className="w-full h-full object-cover rounded-md"
+                          className="w-full h-full object-cover rounded-md transition-transform duration-500 group-hover:scale-[1.01]"
                         />
                      </div>
                      <div>
@@ -398,7 +425,7 @@ function Index() {
                            <Link to="/ebook-ia-sem-complicacao" className="text-xs font-bold text-primary hover:underline underline-offset-4">Conhecer →</Link>
                         </div>
                      </div>
-                  </div>
+                  </GlassCard3D>
                )}
             </div>
          </div>
@@ -413,9 +440,20 @@ function Index() {
             </div>
             
             {/* 15. Quatro etapas de aprendizagem */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-               {steps.map((step) => (
-                  <div key={step.n} className="flex flex-col">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+               {steps.map((step, idx) => (
+                  <motion.div
+                     key={step.n}
+                     initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+                     whileInView={{ opacity: 1, y: 0 }}
+                     viewport={{ once: true, amount: 0.2 }}
+                     transition={{
+                        duration: 0.45,
+                        delay: prefersReduced ? 0 : idx * 0.08,
+                        ease: [0.22, 1, 0.36, 1],
+                     }}
+                     className="glass-card-3d rounded-3xl p-6 flex flex-col"
+                  >
                      <div className="h-12 w-12 rounded-full bg-primary flex items-center justify-center text-xl font-black text-primary-foreground mb-6 shadow-lg shadow-primary/20">
                         {step.n}
                      </div>
@@ -426,7 +464,7 @@ function Index() {
                            <BadgeCheck className="h-3 w-3" /> +70% APROVAÇÃO
                         </span>
                      )}
-                  </div>
+                  </motion.div>
                ))}
             </div>
          </div>
