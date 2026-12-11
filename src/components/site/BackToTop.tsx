@@ -18,7 +18,7 @@ export function BackToTop() {
       type="button"
       onClick={scrollUp}
       aria-label="Voltar ao topo"
-      className={`fixed bottom-5 left-4 z-[60] flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-primary via-accent to-primary text-primary-foreground shadow-xl ring-2 ring-white/20 transition-all duration-300 hover:scale-110 sm:left-5 ${
+      className={`fixed bottom-20 left-4 z-[60] flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-primary via-accent to-primary text-primary-foreground shadow-xl ring-2 ring-white/20 transition-all duration-300 hover:scale-110 lg:bottom-5 sm:left-5 ${
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >

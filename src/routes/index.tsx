@@ -348,12 +348,16 @@ function Index() {
                            </div>
                         </div>
 
-                        <div className="flex items-center justify-between gap-6 pt-6 border-t border-white/5">
-                           <div>
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6 pt-6 border-t border-white/5">
+                           <div className="whitespace-nowrap tabular-nums">
                               <p className="text-[10px] font-bold tracking-widest text-white/40 uppercase mb-1">ACESSO VITALÍCIO</p>
-                              <p className="text-2xl font-black text-primary">R$ {masterclass.price?.toFixed(2)}</p>
+                              <p className="text-2xl font-black text-primary whitespace-nowrap tabular-nums">R$ {masterclass.price?.toFixed(2)}</p>
                            </div>
-                           <PrimaryCTA to="/curso/$slug/oferta" params={{ slug: masterclass.slug }}>
+                           <PrimaryCTA
+                              to="/curso/$slug/oferta"
+                              params={{ slug: masterclass.slug }}
+                              className="w-full min-h-[44px] sm:w-auto"
+                           >
                               Ver Masterclass
                            </PrimaryCTA>
                         </div>
@@ -384,11 +388,11 @@ function Index() {
                         <p className="text-sm text-muted-foreground mb-8 leading-relaxed">
                            IA aplicada a vendas, prospecção, objeções, follow-up e fechamento com prompts prontos.
                         </p>
-                        <div className="mt-auto flex items-center justify-between pt-6 border-t border-white/5">
+                        <div className="mt-auto flex items-center justify-between gap-4 pt-6 border-t border-white/5">
                            <div>
-                              <p className="text-xl font-bold">R$ {vendaComIA.price?.toFixed(2)}</p>
+                              <p className="text-xl font-bold whitespace-nowrap tabular-nums">R$ {vendaComIA.price?.toFixed(2)}</p>
                            </div>
-                           <SecondaryCTA to="/curso/$slug/oferta" params={{ slug: vendaComIA.slug }} className="h-10 px-5">
+                           <SecondaryCTA to="/curso/$slug/oferta" params={{ slug: vendaComIA.slug }} className="h-10 px-5 shrink-0">
                               Ver detalhes
                            </SecondaryCTA>
                         </div>
@@ -400,29 +404,29 @@ function Index() {
                {ebook && (
                   <GlassCard3D
                      wrapperClassName="h-full"
-                     className="group rounded-[2.5rem] p-8 h-full"
-                     contentClassName="flex items-center gap-8"
+                     className="group rounded-[2.5rem] p-6 sm:p-8 h-full"
+                     contentClassName="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-8"
                   >
-                     <div className="h-40 w-28 shrink-0 relative shadow-2xl transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-3">
+                     <div className="h-32 w-20 sm:h-40 sm:w-28 shrink-0 relative shadow-2xl transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-3">
                         <SecureImage 
                           src={EBOOK_MOCKUP_URL} 
                           alt="IA Sem Complicação" 
                           className="w-full h-full object-cover rounded-md transition-transform duration-500 group-hover:scale-[1.01]"
                         />
                      </div>
-                     <div>
+                     <div className="min-w-0 w-full flex-1">
                         <div className="flex items-center gap-2 mb-2">
                            <span className="text-[10px] font-bold tracking-widest text-amber-500 uppercase flex items-center gap-1">
-                              <Sparkles className="h-3 w-3" /> EBOOK OFICIAL
+                              <Sparkles className="h-3 w-3 shrink-0" /> EBOOK OFICIAL
                            </span>
                         </div>
                         <h3 className="text-xl font-bold mb-2">{ebook.title}</h3>
                         <p className="text-xs text-muted-foreground mb-6 line-clamp-2">
                            Guia prático + bônus de 50 tarefas prontas para vender usando IA.
                         </p>
-                        <div className="flex items-center justify-between">
-                           <p className="text-lg font-bold">R$ {ebook.price?.toFixed(2)}</p>
-                           <Link to="/ebook-ia-sem-complicacao" className="text-xs font-bold text-primary hover:underline underline-offset-4">Conhecer →</Link>
+                        <div className="flex items-center justify-between gap-4">
+                           <p className="text-lg font-bold whitespace-nowrap tabular-nums">R$ {ebook.price?.toFixed(2)}</p>
+                           <Link to="/ebook-ia-sem-complicacao" className="whitespace-nowrap text-xs font-bold text-primary hover:underline underline-offset-4">Conhecer →</Link>
                         </div>
                      </div>
                   </GlassCard3D>

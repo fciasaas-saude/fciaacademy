@@ -22,7 +22,7 @@ export function SiteHeader() {
       <div className="glass-navbar absolute inset-0 -z-10" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
 
-      <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-6 px-6">
+      <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 sm:gap-6 sm:px-6">
         <Link to="/" className="group flex items-center gap-2.5 justify-self-start">
           <Logo size={36} priority />
           <span className="mode-chip hidden sm:inline-flex">Vitrine</span>
@@ -49,9 +49,9 @@ export function SiteHeader() {
           {loading ? null : isAuthed ? (
             <Link
               to="/dashboard"
-              className="group relative inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-primary to-accent px-4 py-2 text-[13.5px] font-semibold text-primary-foreground ring-glow transition-all hover:-translate-y-0.5"
+              className="group relative inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full bg-gradient-to-r from-primary to-accent px-3 py-1.5 text-xs font-semibold text-primary-foreground ring-glow transition-all hover:-translate-y-0.5 sm:px-4 sm:py-2 sm:text-sm"
             >
-              <LayoutDashboard className="h-3.5 w-3.5" />
+              <LayoutDashboard className="h-3.5 w-3.5 shrink-0" />
               Meu painel
             </Link>
           ) : (
@@ -64,10 +64,10 @@ export function SiteHeader() {
               </Link>
               <Link
                 to="/register"
-                className="group relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-primary to-accent px-3 py-2 text-[13.5px] font-semibold text-primary-foreground ring-glow transition-all hover:-translate-y-0.5 sm:px-4"
+                className="group relative inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full bg-gradient-to-r from-primary to-accent px-3 py-1.5 text-xs font-semibold text-primary-foreground ring-glow transition-all hover:-translate-y-0.5 sm:px-4 sm:py-2 sm:text-sm"
               >
                 Criar conta
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </>
           )}

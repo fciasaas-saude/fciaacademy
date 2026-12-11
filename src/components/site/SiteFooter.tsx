@@ -4,7 +4,7 @@ import { Separator } from "@/components/ui/separator";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border/60 bg-surface">
+    <footer className="border-t border-border/60 bg-surface pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-0">
       <div className="mx-auto max-w-7xl px-6 py-16">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
