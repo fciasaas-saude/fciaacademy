@@ -1,0 +1,53 @@
+name: Smoke Test & Hub Health (FCIA Academy)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    env:
+      VITE_SUPABASE_URL: https://byuyroyyzuwiqgoqzucu.supabase.co
+      VITE_SUPABASE_PUBLISHABLE_KEY: smoke_test_placeholder
+      PUBLIC_SITE_URL: https://fciaacademy.vercel.app
+      VITE_PUBLIC_SITE_URL: https://fciaacademy.vercel.app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npx tsc --noEmit
+
+      - name: Production Vite build
+        run: npm run build
+
+      - name: Verify live production site (HTTP 200)
+        run: |
+          code=$(curl -sS -o /dev/null -w "%{http_code}" https://fciaacademy.vercel.app)
+          echo "GET https://fciaacademy.vercel.app -> HTTP $code"
+          test "$code" = "200"
+
+      - name: Verify fcia-webhook-hub academy route
+        run: |
+          health=$(curl -fsSL https://fcia-webhook-hub.vercel.app/api/health)
+          echo "$health"
+          node -e '
+            const data = JSON.parse(process.argv[1]);
+            if (!data.ok) throw new Error("Hub ok=false");
+            const route = (data.routes || []).find((r) => r.key === "academy");
+            if (!route || route.configured !== true) {
+              throw new Error("academy route missing or configured !== true: " + JSON.stringify(route));
+            }
+            console.log("Verified academy route:", route);
+          ' "$health"
