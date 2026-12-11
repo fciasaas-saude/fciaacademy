@@ -1,5 +1,6 @@
 import { Gift, Sparkles } from "lucide-react";
-import bonusImage from "@/assets/ebook-ia-sem-complicacao/bonus-cover-official.png.asset.json";
+
+const BONUS_IMAGE_URL = "/assets/ebook-ia-sem-complicacao/bonus-cover-official.png";
 
 export function BonusSection() {
   return (
@@ -31,7 +32,7 @@ export function BonusSection() {
             <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
               <div className="flex-shrink-0">
                 <img
-                  src={bonusImage.url}
+                  src={BONUS_IMAGE_URL}
                   alt="Ebook Bônus: 50 Tarefas Simples Que Pode Vender Usando IA"
                   className="w-48 md:w-64 h-auto rounded-xl shadow-2xl"
                   loading="lazy"

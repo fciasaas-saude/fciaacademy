@@ -18,10 +18,12 @@ import { useState, type ImgHTMLAttributes, type ReactNode } from "react";
 import { FAQ } from "@/components/site/FAQ";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
-import heroImage from "@/assets/home-hero-masterclass.jpeg.asset.json";
-import professorImage from "@/assets/fernando-cabral.webp.asset.json";
-import ebookMockup from "@/assets/ebook-ia-sem-complicacao/ebook-mockup.jpeg.asset.json";
-import masterclassCover from "@/assets/course-ai.webp.asset.json";
+import { getPublicSiteUrl } from "@/lib/site-url";
+
+const HERO_IMAGE_URL = "/assets/home-hero-masterclass.jpeg";
+const PROFESSOR_IMAGE_URL = "/assets/fernando-cabral.webp";
+const EBOOK_MOCKUP_URL = "/assets/ebook-ia-sem-complicacao/ebook-mockup.jpeg";
+const SITE_URL = getPublicSiteUrl();
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -39,20 +41,20 @@ export const Route = createFileRoute("/")({
           "Cursos práticos de IA com certificado ao concluir. Comece pela FCIA Academy.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://fciaacademy.lovable.app/" },
+      { property: "og:url", content: `${SITE_URL}/` },
       {
         property: "og:image",
-        content: "https://fciaacademy.lovable.app/__l5e/assets-v1/f0297b16-f2d1-403a-b4b7-1d779f3614bc/fcia-og-preview.jpg",
+        content: `${SITE_URL}/assets/fcia-og-preview.jpg`,
       },
       { property: "og:image:width", content: "1920" },
       { property: "og:image:height", content: "1080" },
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:image",
-        content: "https://fciaacademy.lovable.app/__l5e/assets-v1/f0297b16-f2d1-403a-b4b7-1d779f3614bc/fcia-og-preview.jpg",
+        content: `${SITE_URL}/assets/fcia-og-preview.jpg`,
       },
     ],
-    links: [{ rel: "canonical", href: "https://fciaacademy.lovable.app/" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
   }),
   component: Index,
 });
@@ -235,7 +237,7 @@ function Index() {
           <div className="relative animate-in fade-in slide-in-from-right-8 duration-700 delay-200">
              <div className="relative z-10 overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl bg-surface/50 group">
                 <SecureImage 
-                  src={heroImage.url} 
+                  src={HERO_IMAGE_URL} 
                   alt="A masterclass que eleva seu nível criativo" 
                   className="w-full aspect-[4/3] object-contain bg-black transition-transform duration-700 group-hover:scale-105"
                 />
@@ -376,7 +378,7 @@ function Index() {
                   <div className="group rounded-[2.5rem] border border-white/10 bg-white/5 overflow-hidden p-8 flex items-center gap-8">
                      <div className="h-40 w-28 shrink-0 relative shadow-2xl transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-3">
                         <SecureImage 
-                          src={ebookMockup.url} 
+                          src={EBOOK_MOCKUP_URL} 
                           alt="IA Sem Complicação" 
                           className="w-full h-full object-cover rounded-md"
                         />
@@ -436,7 +438,7 @@ function Index() {
             <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-12 items-center">
                <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl">
                   <SecureImage 
-                     src={professorImage.url} 
+                     src={PROFESSOR_IMAGE_URL} 
                      alt="Prof. Fernando Cabral" 
                      className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
                   />

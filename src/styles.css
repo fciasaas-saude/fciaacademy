@@ -1,7 +1,3 @@
-#lovable-badge {
-  display: none !important;
-}
-
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
@@ -10,8 +6,7 @@
 
 /*
  * FCIA Academy Design System
- * Base: clara, neutra, tecnológica (preto, branco, cinzas)
- * Acento: lima elétrico — energia, futuro, ação
+ * Identidade oficial FCIA: Navy (#0B132B) + Gold (#D4AF37)
  */
 
 @theme inline {
@@ -70,103 +65,112 @@
 :root {
   --radius: 0.875rem;
 
-  /* Neutral foundation */
-  --background: oklch(0.99 0.004 250);
-  --foreground: oklch(0.21 0.03 255);
+  /* Neutral foundation — Light */
+  --background: #f8fafc;
+  --foreground: #0B132B;
 
-  --surface: oklch(0.975 0.006 245);
-  --surface-muted: oklch(0.955 0.008 245);
-  --ink: oklch(0.21 0.03 255);
-  --ink-soft: oklch(0.46 0.02 255);
+  --surface: #f1f5f9;
+  --surface-muted: #e2e8f0;
+  --ink: #0B132B;
+  --ink-soft: #475569;
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.21 0.03 255);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.21 0.03 255);
+  --card: #ffffff;
+  --card-foreground: #0B132B;
+  --popover: #ffffff;
+  --popover-foreground: #0B132B;
 
-  /* Accent — refined cyan/sky */
-  --primary: oklch(0.68 0.14 232);
-  --primary-foreground: oklch(0.99 0.005 240);
+  /* Accent — Gold FCIA (#D4AF37) & Deep Navy (#0B132B) */
+  --primary: #b88f1d;
+  --primary-foreground: #0B132B;
 
-  --secondary: oklch(0.965 0.008 245);
-  --secondary-foreground: oklch(0.24 0.03 255);
+  --secondary: #e2e8f0;
+  --secondary-foreground: #0B132B;
 
-  --muted: oklch(0.965 0.008 245);
-  --muted-foreground: oklch(0.52 0.018 250);
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
 
-  --accent: oklch(0.93 0.04 232);
-  --accent-foreground: oklch(0.32 0.12 235);
+  --accent: #D4AF37;
+  --accent-foreground: #0B132B;
 
   --destructive: oklch(0.62 0.2 27);
   --destructive-foreground: oklch(0.99 0 0);
 
-  --border: oklch(0.92 0.01 245);
-  --input: oklch(0.93 0.01 245);
-  --ring: oklch(0.68 0.14 232);
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: #D4AF37;
 
-  --chart-1: oklch(0.68 0.14 232);
-  --chart-2: oklch(0.74 0.12 200);
-  --chart-3: oklch(0.6 0.16 265);
-  --chart-4: oklch(0.78 0.09 220);
-  --chart-5: oklch(0.4 0.08 255);
+  --chart-1: #D4AF37;
+  --chart-2: #0B132B;
+  --chart-3: #1e293b;
+  --chart-4: #eab308;
+  --chart-5: #475569;
 
-  --sidebar: oklch(0.985 0.005 245);
-  --sidebar-foreground: oklch(0.21 0.03 255);
-  --sidebar-primary: oklch(0.68 0.14 232);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.955 0.008 245);
-  --sidebar-accent-foreground: oklch(0.21 0.03 255);
-  --sidebar-border: oklch(0.92 0.01 245);
-  --sidebar-ring: oklch(0.68 0.14 232);
+  --sidebar: #f8fafc;
+  --sidebar-foreground: #0B132B;
+  --sidebar-primary: #b88f1d;
+  --sidebar-primary-foreground: #0B132B;
+  --sidebar-accent: #e2e8f0;
+  --sidebar-accent-foreground: #0B132B;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #D4AF37;
 
   /* Contextual mode tones — usados para diferenciar visitante / aluno / admin */
-  --mode-public: oklch(0.68 0.14 232);   /* mesma vibe do primário — descoberta */
-  --mode-student: oklch(0.66 0.15 165);  /* verde-esmeralda — estudo */
-  --mode-admin: oklch(0.72 0.17 60);     /* âmbar — operacional */
+  --mode-public: #D4AF37;
+  --mode-student: oklch(0.66 0.15 165);
+  --mode-admin: #D4AF37;
 }
 
 
 .dark {
-  /* Futuristic deep space base */
-  --background: oklch(0.13 0.025 270);
-  --foreground: oklch(0.98 0.005 250);
-  --surface: oklch(0.17 0.03 270);
-  --surface-muted: oklch(0.21 0.035 270);
-  --ink: oklch(0.98 0.005 250);
-  --ink-soft: oklch(0.74 0.02 260);
-  --card: oklch(0.17 0.035 270 / 0.7);
-  --card-foreground: oklch(0.98 0.005 250);
-  --popover: oklch(0.17 0.03 270);
-  --popover-foreground: oklch(0.98 0.005 250);
+  /* FCIA Navy Base (#0B132B) */
+  --background: #0B132B;
+  --foreground: #f8fafc;
+  --surface: #111c3d;
+  --surface-muted: #18264f;
+  --ink: #f8fafc;
+  --ink-soft: #94a3b8;
+  --card: color-mix(in oklab, #111c3d 85%, transparent);
+  --card-foreground: #f8fafc;
+  --popover: #111c3d;
+  --popover-foreground: #f8fafc;
 
-  /* Electric blue primary */
-  --primary: oklch(0.7 0.21 255);
-  --primary-foreground: oklch(0.13 0.025 270);
+  /* FCIA Gold Primary (#D4AF37) */
+  --primary: #D4AF37;
+  --primary-foreground: #0B132B;
 
-  /* Neon purple accent */
-  --accent: oklch(0.68 0.24 305);
-  --accent-foreground: oklch(0.98 0.005 250);
+  /* Warm Champagne / Gold Accent */
+  --accent: #e5c158;
+  --accent-foreground: #0B132B;
 
-  --secondary: oklch(0.24 0.04 270);
-  --secondary-foreground: oklch(0.98 0.005 250);
-  --muted: oklch(0.24 0.04 270);
-  --muted-foreground: oklch(0.72 0.02 260);
+  --secondary: #18264f;
+  --secondary-foreground: #f8fafc;
+  --muted: #18264f;
+  --muted-foreground: #94a3b8;
   --destructive: oklch(0.66 0.22 22);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.7 0.21 255);
+  --border: rgb(212 175 55 / 16%);
+  --input: rgb(255 255 255 / 14%);
+  --ring: #D4AF37;
 
-  --chart-1: oklch(0.7 0.21 255);
-  --chart-2: oklch(0.68 0.24 305);
-  --chart-3: oklch(0.78 0.17 200);
-  --chart-4: oklch(0.72 0.2 280);
-  --chart-5: oklch(0.65 0.22 230);
+  --chart-1: #D4AF37;
+  --chart-2: #e5c158;
+  --chart-3: #38bdf8;
+  --chart-4: #a78bfa;
+  --chart-5: #10b981;
 
-  /* Dark mode: tons contextuais mais vivos */
-  --mode-public: oklch(0.7 0.21 255);
+  --sidebar: #091024;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #D4AF37;
+  --sidebar-primary-foreground: #0B132B;
+  --sidebar-accent: #18264f;
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: rgb(212 175 55 / 16%);
+  --sidebar-ring: #D4AF37;
+
+  /* Dark mode: tons contextuais */
+  --mode-public: #D4AF37;
   --mode-student: oklch(0.74 0.18 160);
-  --mode-admin: oklch(0.78 0.19 65);
+  --mode-admin: #f59e0b;
 }
 
 @layer base {
@@ -321,116 +325,6 @@
   .ring-glow {
     box-shadow: 0 0 24px -4px color-mix(in oklab, var(--primary) 60%, transparent);
   }
-}
-
-/* ==========================================================================
-   FCIA Badge — rebrand do badge inferior com identidade FCIA
-   (paleta escura + azul + roxa, integrado ao layout)
-   ========================================================================== */
-body #lovable-badge,
-body #lovable-badge > * {
-  display: flex !important;
-}
-
-body #lovable-badge {
-  position: fixed !important;
-  bottom: 16px !important;
-  right: 16px !important;
-  z-index: 2147483647 !important;
-  align-items: center !important;
-  gap: 10px !important;
-  padding: 8px 12px 8px 14px !important;
-  border-radius: 999px !important;
-  background: linear-gradient(135deg, #0b1020 0%, #1a1440 55%, #2a1a6b 100%) !important;
-  border: 1px solid color-mix(in oklab, #6d5cff 45%, transparent) !important;
-  box-shadow:
-    0 0 0 1px rgba(109, 92, 255, 0.25),
-    0 10px 40px -10px rgba(59, 130, 246, 0.55),
-    0 0 60px -20px rgba(139, 92, 246, 0.6) !important;
-  backdrop-filter: blur(14px) saturate(140%) !important;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important;
-  color: #ffffff !important;
-  overflow: hidden !important;
-  transition: transform .25s ease, box-shadow .25s ease, opacity .25s ease !important;
-}
-
-body #lovable-badge:hover {
-  transform: translateY(-2px) !important;
-  box-shadow:
-    0 0 0 1px rgba(109, 92, 255, 0.45),
-    0 14px 48px -10px rgba(59, 130, 246, 0.75),
-    0 0 80px -20px rgba(139, 92, 246, 0.8) !important;
-}
-
-/* esconde qualquer texto/imagem original do badge */
-body #lovable-badge > *,
-body #lovable-badge a,
-body #lovable-badge span,
-body #lovable-badge img,
-body #lovable-badge svg {
-  font-size: 0 !important;
-  color: transparent !important;
-  background: transparent !important;
-  border: 0 !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  width: 0 !important;
-  height: 0 !important;
-  overflow: hidden !important;
-}
-
-/* logotipo FCIA */
-body #lovable-badge::before {
-  content: "FCIA" !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  font-size: 13px !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.18em !important;
-  background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 60%, #c084fc 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  color: transparent !important;
-  text-shadow: 0 0 24px rgba(139, 92, 246, 0.35) !important;
-  padding-left: 2px !important;
-  padding-right: 6px !important;
-  border-right: 1px solid color-mix(in oklab, #a78bfa 35%, transparent) !important;
-  margin-right: 4px !important;
-  height: auto !important;
-  width: auto !important;
-}
-
-/* botão X (fechar) */
-body #lovable-badge::after {
-  content: "×" !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 20px !important;
-  height: 20px !important;
-  border-radius: 999px !important;
-  font-size: 16px !important;
-  font-weight: 700 !important;
-  line-height: 1 !important;
-  color: #e2e8f0 !important;
-  background: color-mix(in oklab, #6d5cff 22%, transparent) !important;
-  border: 1px solid color-mix(in oklab, #a78bfa 40%, transparent) !important;
-  cursor: pointer !important;
-  transition: background .2s ease, color .2s ease, transform .2s ease !important;
-}
-
-body #lovable-badge:active::after {
-  transform: scale(0.9) !important;
-  background: color-mix(in oklab, #ef4444 60%, transparent) !important;
-  color: #fff !important;
-}
-
-/* clique no badge fecha visualmente (CSS-only) */
-body #lovable-badge:focus-within {
-  opacity: 0 !important;
-  pointer-events: none !important;
-  transform: translateY(20px) scale(.95) !important;
 }
 
 /* ============ Contextual mode helpers ============ */

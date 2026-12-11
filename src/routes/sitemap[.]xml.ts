@@ -2,7 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 
-const BASE_URL = "https://fciaacademy.lovable.app";
+import { getPublicSiteUrl } from "@/lib/site-url";
+
+const BASE_URL = getPublicSiteUrl();
 
 interface SitemapEntry {
   path: string;

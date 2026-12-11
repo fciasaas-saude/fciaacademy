@@ -1,5 +1,6 @@
 import { Award, BookOpen } from "lucide-react";
-import authorPhoto from "@/assets/ebook-ia-sem-complicacao/author-fernando.jpg.asset.json";
+
+const AUTHOR_PHOTO_URL = "/assets/ebook-ia-sem-complicacao/author-fernando.jpg";
 
 export function AuthorSection() {
   return (
@@ -10,7 +11,7 @@ export function AuthorSection() {
             <div className="flex justify-center lg:justify-start">
               <div className="relative">
                 <img
-                  src={authorPhoto.url}
+                  src={AUTHOR_PHOTO_URL}
                   alt="Fernando Cabral — autor do Guia IA Sem Complicação"
                   className="w-64 h-64 md:w-80 md:h-80 rounded-3xl shadow-float object-cover"
                   loading="lazy"

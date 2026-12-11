@@ -1,5 +1,6 @@
-import fciaLogo from "@/assets/fcia-logo-full.webp.asset.json";
 import { cn } from "@/lib/utils";
+
+const FCIA_LOGO_URL = "/assets/fcia-logo-full.webp";
 
 interface LogoProps {
   className?: string;
@@ -19,7 +20,7 @@ export function Logo({
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <img
-        src={fciaLogo.url}
+        src={FCIA_LOGO_URL}
         alt="FCIA Academy"
         width={size}
         height={size}

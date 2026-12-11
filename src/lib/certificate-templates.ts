@@ -10,6 +10,7 @@
  *  3. editorial_prestige  — bone + charcoal + rose gold, museum-grade layout
  */
 import type { PDFDocument, PDFFont, PDFPage } from "pdf-lib";
+import { getPublicSiteHost } from "./site-url";
 
 export type TemplateKey =
   | "executive_tech"
@@ -757,7 +758,7 @@ async function renderDarkPremiumTech(
     font: monoBold,
     color: rgb(cyan.r, cyan.g, cyan.b),
   });
-  page.drawText("fciaacademy.lovable.app", {
+  page.drawText(getPublicSiteHost(), {
     x: modX + 14,
     y: modY + modH - 34,
     size: 6.5,

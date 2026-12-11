@@ -6,6 +6,7 @@ import {
   type RenderContext,
   type TemplateKey,
 } from "./certificate-templates";
+import { getPublicSiteUrl } from "./site-url";
 
 type GenerateInput = { certificateId: string };
 
@@ -102,7 +103,7 @@ async function generateCertificateInternal(
   const issuerRole = settings?.issuer_role || "CEO & Founder — FCIA";
   const validationBase =
     settings?.validation_base_url ||
-    "https://fciaacademy.lovable.app/validar-certificado";
+    `${getPublicSiteUrl()}/validar-certificado`;
   const templateKey = normalizeTemplateKey(settings?.template_key);
 
   const validateUrl =

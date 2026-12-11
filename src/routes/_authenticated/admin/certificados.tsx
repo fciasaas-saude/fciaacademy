@@ -218,7 +218,7 @@ function InstitutionalTab() {
         <Field label="Base URL de validação">
           <Input
             {...bind("validation_base_url")}
-            placeholder="https://fciaacademy.lovable.app/validar-certificado"
+            placeholder="https://fciaacademy.vercel.app/validar-certificado"
           />
         </Field>
         <Field label="URL do logo">

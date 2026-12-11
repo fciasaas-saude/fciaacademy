@@ -24,7 +24,7 @@ import {
   fillFaqPlaceholders,
   resolveCourseTemplate,
 } from "@/lib/course-template";
-import fernandoImg from "@/assets/fernando-cabral.webp.asset.json";
+const FERNANDO_IMG_URL = "/assets/fernando-cabral.webp";
 import micPillarCriar from "@/assets/mic-pillar-criar.jpg";
 import micPillarEncantar from "@/assets/mic-pillar-encantar.jpg";
 import micPillarVender from "@/assets/mic-pillar-vender.jpg";
@@ -195,7 +195,7 @@ function OfferPage() {
   };
 
   const heroImageUrl =
-    course.cover_url ?? "/__l5e/assets-v1/placeholder/course-cover.jpg";
+    course.cover_url ?? "/assets/course-ai.webp";
 
   const isMasterclass = course.slug === "metodo-ia-criativa";
   const productNoun = isMasterclass ? "masterclass" : "curso";
@@ -439,7 +439,7 @@ function OfferPage() {
             <div className="rounded-3xl border border-border/60 bg-card/40 p-6 sm:p-10">
               <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
                 <img
-                  src={fernandoImg.url}
+                  src={FERNANDO_IMG_URL}
                   alt={authority.instructorName}
                   loading="lazy"
                   className="h-20 w-20 shrink-0 rounded-2xl object-cover ring-2 ring-primary/30"

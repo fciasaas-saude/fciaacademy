@@ -1,8 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Shield, Zap, Gift, Package } from "lucide-react";
-import ebookCover from "@/assets/ebook-ia-sem-complicacao/ebook-cover-official.png.asset.json";
-import bonusImage from "@/assets/ebook-ia-sem-complicacao/bonus-cover-official.png.asset.json";
 import { EBOOK_CONFIG } from "@/lib/ebook-ia-sem-complicacao/config";
+
+const EBOOK_COVER_URL = "/assets/ebook-ia-sem-complicacao/ebook-cover-official.png";
+const BONUS_IMAGE_URL = "/assets/ebook-ia-sem-complicacao/bonus-cover-official.png";
 
 // Ex.: "R$ 37,90" → { integer: "37", decimals: "90" }
 const priceMatch = EBOOK_CONFIG.priceLabel.match(/(\d+)[.,](\d{2})/);
@@ -26,7 +27,7 @@ export function OfferSection({ onCtaClick }: OfferSectionProps) {
             <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-8 mb-8">
               <div className="text-center">
                 <img
-                  src={ebookCover.url}
+                  src={EBOOK_COVER_URL}
                   alt="Capa do ebook IA Sem Complicação"
                   className="w-40 md:w-48 h-auto mx-auto drop-shadow-2xl"
                   loading="lazy"
@@ -43,7 +44,7 @@ export function OfferSection({ onCtaClick }: OfferSectionProps) {
                   GRÁTIS
                 </div>
                 <img
-                  src={bonusImage.url}
+                  src={BONUS_IMAGE_URL}
                   alt="Ebook Bônus: 50 Tarefas"
                   className="w-32 md:w-40 h-auto mx-auto rounded-lg shadow-xl"
                   loading="lazy"

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { PaymentStatus } from "@/lib/payments";
 import type { Json } from "@/integrations/supabase/types";
+import { getPublicSiteUrl } from "@/lib/site-url";
 
 const cpfCnpjSchema = z
   .string()
@@ -71,6 +72,7 @@ export const createPixCharge = createServerFn({ method: "POST" })
 
     let amount = 0;
     let description = "FCIA Academy";
+    let courseSlug = "";
     const planIdForRecord = "course_purchase";
     const courseId = data.courseId ?? null;
 
@@ -78,12 +80,13 @@ export const createPixCharge = createServerFn({ method: "POST" })
     // Regra de acesso: course.price === 0 → livre; course.price > 0 → pagamento + enrollment.
     {
       const { data: course, error: courseError } = await context.supabase
-        .from("courses").select("id, title, price, is_published").eq("id", courseId!).maybeSingle();
+        .from("courses").select("id, slug, title, price, is_published").eq("id", courseId!).maybeSingle();
       if (courseError) throw courseError;
       if (!course?.is_published) throw new Error("Curso indisponível.");
       const price = Number((course as { price: number }).price ?? 0);
       if (price <= 0) throw new Error("Este curso é gratuito — não requer compra.");
       amount = price;
+      courseSlug = course.slug;
       description = `FCIA Academy — ${course.title}`;
     }
 
@@ -114,7 +117,7 @@ export const createPixCharge = createServerFn({ method: "POST" })
         value: amount,
         dueDate,
         description,
-        externalReference: context.userId,
+        externalReference: `academy:${context.userId}:${courseSlug}`,
       }),
     });
 
@@ -284,7 +287,7 @@ async function asaasFetch<T>(path: string, apiKey: string, init: RequestInit): P
   headers.set("access_token", apiKey);
   // Asaas exige User-Agent. Cloudflare Workers permite sobrescrever, mas apenas
   // quando definido via Headers object (literais podem ser descartados).
-  headers.set("User-Agent", "FCIA-Academy/1.0 (+https://fciaacademy.lovable.app)");
+  headers.set("User-Agent", `FCIA-Academy/1.0 (+${getPublicSiteUrl()})`);
   if (init.headers) {
     new Headers(init.headers as HeadersInit).forEach((v, k) => headers.set(k, v));
   }

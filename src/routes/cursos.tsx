@@ -20,7 +20,7 @@ import { getIcon } from "@/lib/icon-map";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { badgeClass, formatBRL, getCourseSalesMeta } from "@/lib/course-sales-meta";
-import ebookMockup from "@/assets/ebook-ia-sem-complicacao/ebook-mockup.jpeg.asset.json";
+const EBOOK_MOCKUP_URL = "/assets/ebook-ia-sem-complicacao/ebook-mockup.jpeg";
 
 
 type CatalogSearch = {
@@ -635,7 +635,7 @@ function EbookProductCard() {
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-primary/15 to-background">
         <img
-          src={ebookMockup.url}
+          src={EBOOK_MOCKUP_URL}
           alt="Ebook IA Sem Complicação"
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

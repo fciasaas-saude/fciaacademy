@@ -26,6 +26,111 @@ const Input = z.object({
   prompt: z.string().min(3).max(4000),
 });
 
+function resolveAiProviderConfig() {
+  const preferred = (process.env.AI_PROVIDER || "").toLowerCase().trim();
+  const geminiKey = process.env.GEMINI_API_KEY;
+  const openaiKey = process.env.OPENAI_API_KEY;
+  const anthropicKey = process.env.ANTHROPIC_API_KEY;
+
+  if (preferred === "openai" && openaiKey) return { provider: "openai" as const, apiKey: openaiKey };
+  if (preferred === "anthropic" && anthropicKey) return { provider: "anthropic" as const, apiKey: anthropicKey };
+  if (preferred === "gemini" && geminiKey) return { provider: "gemini" as const, apiKey: geminiKey };
+
+  if (geminiKey) return { provider: "gemini" as const, apiKey: geminiKey };
+  if (openaiKey) return { provider: "openai" as const, apiKey: openaiKey };
+  if (anthropicKey) return { provider: "anthropic" as const, apiKey: anthropicKey };
+
+  throw new Error(
+    "Nenhum provedor de IA configurado. Defina GEMINI_API_KEY, OPENAI_API_KEY ou ANTHROPIC_API_KEY nas variáveis de ambiente."
+  );
+}
+
+async function callDirectAi(system: string, user: string, jsonMode = false): Promise<string> {
+  const { provider, apiKey } = resolveAiProviderConfig();
+
+  if (provider === "gemini") {
+    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+    const body: Record<string, unknown> = {
+      systemInstruction: { parts: [{ text: system }] },
+      contents: [{ role: "user", parts: [{ text: user }] }],
+    };
+    if (jsonMode) {
+      body.generationConfig = { responseMimeType: "application/json" };
+    }
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      }
+    );
+    if (res.status === 429) throw new Error("Limite de requisições atingido. Tente novamente em instantes.");
+    if (!res.ok) {
+      const text = await res.text();
+      throw new Error(`Gemini API error ${res.status}: ${text.slice(0, 200)}`);
+    }
+    const json = (await res.json()) as {
+      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+    };
+    return json.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
+  }
+
+  if (provider === "openai") {
+    const model = process.env.OPENAI_MODEL || "gpt-4o-mini";
+    const res = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model,
+        messages: [
+          { role: "system", content: system },
+          { role: "user", content: user },
+        ],
+        ...(jsonMode ? { response_format: { type: "json_object" } } : {}),
+      }),
+    });
+    if (res.status === 429) throw new Error("Limite de requisições atingido. Tente novamente em instantes.");
+    if (!res.ok) {
+      const text = await res.text();
+      throw new Error(`OpenAI API error ${res.status}: ${text.slice(0, 200)}`);
+    }
+    const json = (await res.json()) as {
+      choices?: Array<{ message?: { content?: string } }>;
+    };
+    return json.choices?.[0]?.message?.content ?? "";
+  }
+
+  // Anthropic
+  const model = process.env.ANTHROPIC_MODEL || "claude-3-5-sonnet-latest";
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-api-key": apiKey,
+      "anthropic-version": "2023-06-01",
+    },
+    body: JSON.stringify({
+      model,
+      max_tokens: 8192,
+      system,
+      messages: [{ role: "user", content: user }],
+    }),
+  });
+  if (res.status === 429) throw new Error("Limite de requisições atingido. Tente novamente em instantes.");
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Anthropic API error ${res.status}: ${text.slice(0, 200)}`);
+  }
+  const json = (await res.json()) as {
+    content?: Array<{ type?: string; text?: string }>;
+  };
+  return json.content?.filter((c) => c.type === "text").map((c) => c.text ?? "").join("") ?? "";
+}
+
 export const generateAiContent = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => Input.parse(input))
@@ -36,36 +141,8 @@ export const generateAiContent = createServerFn({ method: "POST" })
     });
     if (!isAdmin) throw new Error("Forbidden");
 
-    const apiKey = process.env.LOVABLE_API_KEY;
-    if (!apiKey) throw new Error("LOVABLE_API_KEY not configured");
-
-    const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Lovable-API-Key": apiKey,
-        "X-Lovable-AIG-SDK": "fetch",
-      },
-      body: JSON.stringify({
-        model: "google/gemini-3-flash-preview",
-        messages: [
-          { role: "system", content: GENERATORS[data.type] },
-          { role: "user", content: data.prompt },
-        ],
-      }),
-    });
-
-    if (res.status === 429) throw new Error("Limite de requisições atingido. Tente novamente em instantes.");
-    if (res.status === 402) throw new Error("Créditos de IA esgotados. Adicione créditos no workspace.");
-    if (!res.ok) {
-      const text = await res.text();
-      throw new Error(`AI gateway error ${res.status}: ${text.slice(0, 200)}`);
-    }
-
-    const json = (await res.json()) as {
-      choices?: Array<{ message?: { content?: string } }>;
-    };
-    const content = json.choices?.[0]?.message?.content ?? "";
+    const jsonMode = data.type === "questions" || data.type === "full_course";
+    const content = await callDirectAi(GENERATORS[data.type], data.prompt, jsonMode);
     return { content };
   });
 
@@ -162,33 +239,6 @@ function stripJsonFences(s: string) {
     .trim();
 }
 
-async function callGateway(system: string, user: string, apiKey: string) {
-  const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Lovable-API-Key": apiKey,
-      "X-Lovable-AIG-SDK": "fetch",
-    },
-    body: JSON.stringify({
-      model: "google/gemini-3-flash-preview",
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: user },
-      ],
-      response_format: { type: "json_object" },
-    }),
-  });
-  if (res.status === 429) throw new Error("Limite de requisições atingido. Tente novamente em instantes.");
-  if (res.status === 402) throw new Error("Créditos de IA esgotados. Adicione créditos no workspace.");
-  if (!res.ok) {
-    const t = await res.text();
-    throw new Error(`AI gateway error ${res.status}: ${t.slice(0, 200)}`);
-  }
-  const j = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
-  return j.choices?.[0]?.message?.content ?? "";
-}
-
 export const generateCourseFromBrief = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => BriefInput.parse(input))
@@ -199,12 +249,9 @@ export const generateCourseFromBrief = createServerFn({ method: "POST" })
     });
     if (!isAdmin) throw new Error("Forbidden");
 
-    const apiKey = process.env.LOVABLE_API_KEY;
-    if (!apiKey) throw new Error("LOVABLE_API_KEY not configured");
-
     const system =
       "Você é arquiteto de cursos da FCIA Academy. Gera cursos completos, pedagogicamente organizados, em português do Brasil. Responde APENAS com JSON válido.";
-    const content = await callGateway(system, buildCoursePrompt(data), apiKey);
+    const content = await callDirectAi(system, buildCoursePrompt(data), true);
     const cleaned = stripJsonFences(content);
     try {
       JSON.parse(cleaned);
@@ -394,9 +441,6 @@ export const generateQuestionBank = createServerFn({ method: "POST" })
     });
     if (!isAdmin) throw new Error("Forbidden");
 
-    const apiKey = process.env.LOVABLE_API_KEY;
-    if (!apiKey) throw new Error("LOVABLE_API_KEY not configured");
-
     // Buscar contexto real do curso/módulo
     const { data: course } = await supa
       .from("courses")
@@ -446,7 +490,7 @@ Formato JSON estrito:
 {"questions":[{"module_title":"...","topic":"...","difficulty":"easy|medium|hard","question":"...","type":"multiple_choice|true_false","options":["a","b","c","d"],"correct_answer":"a","explanation":"..."}]}
 Para true_false use options ["Verdadeiro","Falso"].`;
 
-    const content = await callGateway(system, user, apiKey);
+    const content = await callDirectAi(system, user, true);
     let parsed: any;
     try {
       parsed = JSON.parse(stripJsonFences(content));

@@ -25,14 +25,14 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/use-auth";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { PixCheckout } from "@/components/payments/PixCheckout";
-import ogImage from "@/assets/ebook-ia-sem-complicacao/og-image.jpg.asset.json";
+import { getPublicSiteUrl } from "@/lib/site-url";
 
-const SITE_ORIGIN = "https://fciaacademy.lovable.app";
+const SITE_ORIGIN = getPublicSiteUrl();
 const PAGE_URL = `${SITE_ORIGIN}/ebook-ia-sem-complicacao`;
 const PAGE_TITLE = "IA Sem Complicação — Guia + Bônus | FCIA Academy";
 const PAGE_DESCRIPTION =
   "O guia definitivo para dominar Inteligência Artificial no dia a dia, sem termos técnicos. Ebook + bônus 50 tarefas para vender usando IA por R$ 37,90.";
-const OG_IMAGE_URL = `${SITE_ORIGIN}${ogImage.url}`;
+const OG_IMAGE_URL = `${SITE_ORIGIN}/assets/ebook-ia-sem-complicacao/og-image.jpg`;
 
 export const Route = createFileRoute("/ebook-ia-sem-complicacao")({
   head: () => ({

@@ -51,7 +51,7 @@ export function InstallPWA() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (isInIframe()) return; // never show inside Lovable editor preview
+    if (isInIframe()) return; // never show inside embedded iframe preview
     if (isStandalone()) return;
     if (wasRecentlyDismissed()) return;
 

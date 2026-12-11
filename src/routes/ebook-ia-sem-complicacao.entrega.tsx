@@ -6,8 +6,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/use-auth";
 import { EBOOK_CONFIG } from "@/lib/ebook-ia-sem-complicacao/config";
 import { Button } from "@/components/ui/button";
-import guiaPdf from "@/assets/ebook-ia-sem-complicacao/ia-sem-complicacao-guia.pdf.asset.json";
-import bonusPdf from "@/assets/ebook-ia-sem-complicacao/50-tarefas-bonus.pdf.asset.json";
+const GUIA_PDF_URL = "/assets/ebook-ia-sem-complicacao/ia-sem-complicacao-guia.pdf";
+const BONUS_PDF_URL = "/assets/ebook-ia-sem-complicacao/50-tarefas-bonus.pdf";
 
 const PAGE_TITLE = "Entrega — IA Sem Complicação | FCIA Academy";
 const PAGE_DESCRIPTION =
@@ -118,13 +118,13 @@ function EbookDeliveryPage() {
         <DeliveryItem
           title="IA Sem Complicação — Guia oficial (PDF)"
           description="O guia completo, com linguagem simples e aplicação imediata."
-          href={guiaPdf.url}
+          href={GUIA_PDF_URL}
           filename="ia-sem-complicacao-guia.pdf"
         />
         <DeliveryItem
           title="Bônus: 50 tarefas simples que você pode vender usando IA (PDF)"
           description="Ideias práticas de serviços e produtos para começar a monetizar."
-          href={bonusPdf.url}
+          href={BONUS_PDF_URL}
           filename="50-tarefas-bonus.pdf"
         />
 

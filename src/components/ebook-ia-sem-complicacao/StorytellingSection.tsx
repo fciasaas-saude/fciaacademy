@@ -1,4 +1,4 @@
-import ebookForbes from "@/assets/ebook-ia-sem-complicacao/ebook-phone-forbes.jpeg.asset.json";
+const EBOOK_FORBES_URL = "/assets/ebook-ia-sem-complicacao/ebook-phone-forbes.jpeg";
 
 export function StorytellingSection() {
   return (
@@ -8,7 +8,7 @@ export function StorytellingSection() {
           <div className="relative order-2 lg:order-1">
             <div className="absolute -inset-6 bg-gradient-to-tr from-primary/20 via-accent/10 to-highlight/20 rounded-3xl blur-2xl" />
             <img
-              src={ebookForbes.url}
+              src={EBOOK_FORBES_URL}
               alt="Guia IA Sem Complicação — leitura editorial no celular"
               className="relative w-full max-w-md mx-auto h-auto rounded-3xl shadow-float border border-white/10"
               loading="lazy"
