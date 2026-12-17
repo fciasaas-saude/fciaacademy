@@ -14,7 +14,7 @@ export const EBOOK_CONFIG = {
   /** Mensagem pré-preenchida ao abrir o WhatsApp. */
   whatsappMessage: "quero o guia!",
   /** Link externo para o serviço de consultoria/mentoria. */
-  consultingUrl: "https://proffernandocabral.lovable.app/",
+  consultingUrl: "https://prof-fernandocabral.vercel.app/",
   /** Preço exibido em CTAs e no rodapé da oferta. */
   priceLabel: "R$ 37,90",
 } as const;

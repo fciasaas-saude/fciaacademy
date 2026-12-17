@@ -197,7 +197,7 @@ export function PixCheckout(props: PixCheckoutProps) {
           </div>
 
           <p className="text-center text-xs text-muted-foreground">
-            {approved ? "Pagamento confirmado. Acesso liberado." : "Aguardando confirmação automática do Asaas."}
+            {approved ? "Pagamento confirmado. Acesso liberado." : "Aguardando confirmação automática do pagamento."}
           </p>
 
           {!approved && paymentId && (

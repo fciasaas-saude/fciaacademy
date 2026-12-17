@@ -108,7 +108,7 @@ function GoogleAIProOferta() {
                   Receba acesso gratuito à Masterclass Método IA Criativa se estiver entre os 10 primeiros pagamentos PIX aprovados.
                 </p>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  A ordem é definida pela confirmação do pagamento no Asaas. A liberação do bônus ocorre na área do aluno após a validação.
+                  A ordem é definida pela confirmação automática do pagamento PIX. A liberação do bônus ocorre na área do aluno após a validação.
                 </p>
                 <p className="mt-2 font-semibold text-accent">
                   Disponível apenas para os 10 primeiros pagamentos PIX aprovados.
@@ -130,7 +130,7 @@ function GoogleAIProOferta() {
               {
                 step: "2",
                 title: "Confirmação do pagamento",
-                body: "O Asaas confirma o pagamento automaticamente após a identificação do PIX.",
+                body: "O sistema confirma o pagamento automaticamente após a identificação do PIX.",
               },
               {
                 step: "3",

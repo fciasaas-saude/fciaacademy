@@ -705,7 +705,7 @@ const DEFAULT_FAQ: CourseFaqItem[] = [
   },
   {
     q: "Como funciona o pagamento?",
-    a: "O pagamento é feito via PIX, processado pela Asaas, regulado pelo Banco Central. A confirmação e liberação do acesso é automática assim que o banco confirma o PIX.",
+    a: "O pagamento é feito via PIX com processamento automático seguro, regulado pelo Banco Central. A confirmação e liberação do acesso é automática assim que o banco confirma o PIX.",
   },
 ];
 

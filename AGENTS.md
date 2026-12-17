@@ -1,3 +1,8 @@
+[LEITURA OBRIGATORIA AO INICIAR]
+Antes de analisar, codificar, escrever copy ou gerar midia, leia o Dossie Master do ecossistema:
+- C:\Users\ACER\Documents\Projetos\FCIA-DOSSIE-MASTER.md
+- C:\Users\ACER\Documents\Projetos\.agents\rules\fcia-dossie-obrigatorio.md
+
 <!-- LOVABLE:BEGIN -->
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
